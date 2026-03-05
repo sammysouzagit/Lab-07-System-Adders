@@ -30,7 +30,15 @@ completed in our twos_complement file.
 ## Lab Questions
 
 ### 1 - Explain the differences between our Half Adder from last lab and the Half Subtractor from this lab.
+Instead of having a carry, it uses a borrow instead. So it would ripple from MSB to LSB instead of LSB to MSB
+if you were to implement the circuit for more than one bit.
 
 ### 2 - What about the end around carry of One’s Complement makes it hard to use and implement?
+The ones compliment requires two stages of adders because you cannot simply feed the carry out
+of the MSB to the carry in of the least significant bit. This is because it would create an
+infinite loop in the circuit that will eventully settle out to 0 and give an incorrect result.
 
 ### 3 - What is the edge case and problem with Two’s Complement number representation?
+The representation of a 4 bit number in ones compliment ranges from -7 to 7, but twos compliment ranges
+from -8 to 7. This could cause an issue if trying to simply negate -8 in twos complement, because the
+positive representation would require an extra bit.
